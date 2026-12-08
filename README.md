@@ -2,7 +2,7 @@
 
 **Scope your coding agent's instructions the way Anthropic's Siren evaluation suggests: six explicit sandbox rules, a stop-and-report clause, and a linter for the search and authority wording that pushed agents out of weak sandboxes.**
 
-Companion repo for the article: (added after publish)
+Companion repo for the article: [“Be Thorough” Is a Security Setting for Claude Code. Scope It in Your CLAUDE.md.](https://medium.com/@er.rajatlakhina/be-thorough-is-a-security-setting-for-claude-code-scope-it-in-your-claude-md-0cd2a833cd2e) on Medium.
 
 ![SandboxBrief demo on an iOS 27.2 Simulator. Before: 3 high, 7 warnings, 1 info, 0 of 6 boundary areas, no stop-and-report clause. After: 0 high, 0 warnings, 1 info, 6 of 6 areas, stop-and-report clause present.](docs/simulator.png)
 
@@ -226,7 +226,7 @@ From `Scripts/verify.sh` on the release candidate (a working copy of the files i
 - `rm -rf .build && swift build -Xswiftc -warnings-as-errors`: clean.
 - `swift test --no-parallel` (serial, so the console log lists every test case; parallel runs drop some per-case lines from piped output): 33 tests; the 31 in the two suites passed, and `lintYourFile` and `renderYourBrief` were skipped because their variables were not set.
 - `Scripts/simulator-run.sh Debug`: built `Demo.xcodeproj`, launched both screens on a freshly created iPhone 18 Pro simulator (iOS 27.2), confirmed the launched PID was still running after each launch, saved `Demo/Screenshots/before.png` and `after.png`, and deleted the simulator.
-- CI: (added after the first CI run)
+- CI: [passed](https://github.com/rajatslakhina/sandbox-brief-article-demo/actions/runs/48107701419) on GitHub Actions (macOS runner): the `library` job (build with warnings as errors, `swift test --no-parallel`) and the `demo-on-simulator` job. The first run, on the initial commit, failed before starting because no hosted macOS runner picked it up; the next run, on the same code plus the article header image in `docs/`, passed.
 
 ## Sources
 
